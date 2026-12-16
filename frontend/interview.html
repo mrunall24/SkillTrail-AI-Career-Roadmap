@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Prep | SkillTrail</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="interview.css">
+</head>
+
+<body>
+<div class="app-frame">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand" aria-label="SkillTrail home">
+            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+                <rect width="36" height="36" rx="11" fill="#5b3df5"/>
+                <path d="M8 26c5 0 4-9 9-9s4 7 8 7 3-8 4-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="29" cy="11" r="3.2" fill="#f5a524"/>
+            </svg>
+            <span class="brand-name">SkillTrail</span>
+        </a>
+
+        <nav class="navigation" aria-label="Main">
+
+            <a class="nav-item" href="index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/>
+                    <path d="M8.5 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/>
+                </svg>
+                Roadmap
+            </a>
+
+            <a class="nav-item active" href="interview.html" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="7" width="18" height="13" rx="3"/>
+                    <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>
+                </svg>
+                Interview prep
+            </a>
+
+        </nav>
+
+        <div class="sidebar-foot">
+            <span>Theme</span>
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Toggle theme"
+                title="Toggle light / dark">
+                ☾
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="workspace">
+
+        <!-- INTERVIEW PREPARATION -->
+        <section class="interview-home">
+
+            <div class="interview-heading">
+
+                <h1>Rehearse the interview before it happens.</h1>
+
+                <p>
+                    Paste a job description. SkillTrail picks out the skills the
+                    role needs, then asks you questions about them and tells you
+                    how you did.
+                </p>
+
+            </div>
+
+            <!-- JOB DESCRIPTION INPUT -->
+            <div class="jd-container">
+
+                <div class="jd-header">
+                    <h2>Job description</h2>
+                    <p>Include responsibilities, required skills and qualifications for a sharper analysis.</p>
+                </div>
+
+                <div class="jd-text-area">
+
+                    <label for="jobDescription">Paste the job description</label>
+
+                    <textarea
+                        id="jobDescription"
+                        rows="10"
+                        placeholder="Paste the complete job description here...
+
+Example:
+
+Position: Java Developer
+
+Required Skills:
+- Core Java
+- OOP Concepts
+- Spring Boot
+- SQL
+- REST APIs
+
+Responsibilities:
+- Develop backend applications
+- Design and maintain APIs
+- Work with databases"
+                    ></textarea>
+
+                </div>
+
+                <div class="jd-actions">
+
+                    <label class="select-pill" for="experienceLevel">
+                        <span>Experience</span>
+                        <select id="experienceLevel">
+                            <option value="Fresher">Fresher</option>
+                            <option value="0-1 years">0–1 Years</option>
+                            <option value="1-3 years">1–3 Years</option>
+                            <option value="3-5 years">3–5 Years</option>
+                            <option value="5+ years">5+ Years</option>
+                        </select>
+                    </label>
+
+                    <button id="analyzeBtn" class="btn-primary analyze-btn" type="button">
+                        Analyze Job Description
+                    </button>
+
+                </div>
+
+                <div id="jdLoading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <span>Analyzing job requirements...</span>
+                </div>
+
+                <div id="jdError" class="error hidden"></div>
+
+            </div>
+
+            <!-- ANALYSIS RESULTS -->
+            <section id="analysisResults" class="analysis-results hidden">
+
+                <div class="results-heading">
+                    <h2 id="jobRoleTitle">Job Role Analysis</h2>
+                    <p id="jobOverview"></p>
+                </div>
+
+                <div class="analysis-grid">
+
+                    <div class="analysis-card required">
+                        <div class="card-head">
+                            <span class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                            </span>
+                            <h3>Required skills</h3>
+                        </div>
+                        <div id="requiredSkills"></div>
+                    </div>
+
+                    <div class="analysis-card preferred">
+                        <div class="card-head">
+                            <span class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+                            </span>
+                            <h3>Preferred skills</h3>
+                        </div>
+                        <div id="preferredSkills"></div>
+                    </div>
+
+                    <div class="analysis-card duties">
+                        <div class="card-head">
+                            <span class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>
+                            </span>
+                            <h3>Key responsibilities</h3>
+                        </div>
+                        <div id="responsibilities"></div>
+                    </div>
+
+                    <div class="analysis-card topics">
+                        <div class="card-head">
+                            <span class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>
+                            </span>
+                            <h3>Interview topics</h3>
+                        </div>
+                        <div id="interviewTopics"></div>
+                    </div>
+
+                </div>
+
+                <!-- START INTERVIEW -->
+                <div class="start-interview-card">
+
+                    <div>
+                        <h2>Ready to test your preparation?</h2>
+
+                        <p>
+                            Get interview questions based on this job description
+                            and practice answering them.
+                        </p>
+                    </div>
+
+                    <button id="startInterviewBtn" type="button">
+                        Start Mock Interview →
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- MOCK INTERVIEW -->
+            <section id="mockInterview" class="mock-interview hidden">
+
+                <h2>Mock interview</h2>
+
+                <div id="questionContainer"></div>
+
+            </section>
+
+        </section>
+
+        <footer>
+            SkillTrail AI · Learn with purpose. Grow with confidence.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+<script src="interview.js"></script>
+
+</body>
+</html>

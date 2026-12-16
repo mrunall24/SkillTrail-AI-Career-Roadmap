@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillTrail | AI Learning Assistant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-frame">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand" aria-label="SkillTrail home">
+            <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+                <rect width="36" height="36" rx="11" fill="#5b3df5"/>
+                <path d="M8 26c5 0 4-9 9-9s4 7 8 7 3-8 4-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="29" cy="11" r="3.2" fill="#f5a524"/>
+            </svg>
+            <span class="brand-name">SkillTrail</span>
+        </a>
+
+        <nav class="navigation" aria-label="Main">
+
+            <a class="nav-item active" href="index.html" aria-current="page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/>
+                    <path d="M8.5 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/>
+                </svg>
+                Roadmap
+            </a>
+
+            <a class="nav-item" href="interview.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="7" width="18" height="13" rx="3"/>
+                    <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>
+                </svg>
+                Interview prep
+            </a>
+
+        </nav>
+
+        <div class="sidebar-foot">
+            <span>Theme</span>
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Toggle theme"
+                title="Toggle light / dark">
+                ☾
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+    <main class="workspace">
+
+        <section class="hero">
+
+            <h1>What do you want to get good at?</h1>
+
+            <p class="hero-lead">
+                Describe a role or a skill. SkillTrail builds a step-by-step
+                roadmap that fits your level and the hours you have each week.
+            </p>
+
+            <!-- Trail: walked part is solid, what's ahead is dotted -->
+            <svg class="trail" viewBox="0 0 780 120" aria-hidden="true">
+                <path class="trail-ahead" pathLength="1"
+                      d="M10 98C96 98 130 40 212 46S318 104 404 82S506 28 596 50S690 98 744 46"/>
+                <path class="trail-walked" pathLength="1"
+                      d="M10 98C96 98 130 40 212 46S318 104 404 82S506 28 596 50S690 98 744 46"/>
+                <circle class="trail-stop reached" cx="212" cy="46" r="9"/>
+                <circle class="trail-stop reached" cx="404" cy="82" r="9"/>
+                <circle class="trail-stop" cx="596" cy="50" r="9"/>
+                <line class="trail-pole" x1="744" y1="46" x2="744" y2="10"/>
+                <polygon class="trail-flag" points="744,10 772,19 744,28"/>
+            </svg>
+
+
+            <!-- ROADMAP PROMPT -->
+            <form id="roadmapForm" class="prompt-box">
+
+                <label for="goal">Your learning goal</label>
+
+                <textarea
+                    id="goal"
+                    rows="2"
+                    required
+                    placeholder="I want to become a Java Full Stack Developer..."></textarea>
+
+                <div class="prompt-bar">
+
+                    <div class="prompt-settings">
+
+                        <label class="select-pill">
+                            <span>Level</span>
+                            <select id="level">
+                                <option>Beginner</option>
+                                <option>Intermediate</option>
+                                <option>Advanced</option>
+                            </select>
+                        </label>
+
+                        <label class="select-pill">
+                            <span>Study time</span>
+                            <select id="hours">
+                                <option value="5">5 hrs/week</option>
+                                <option value="10" selected>10 hrs/week</option>
+                                <option value="15">15 hrs/week</option>
+                                <option value="20">20 hrs/week</option>
+                                <option value="30">30 hrs/week</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+                    <button type="submit" id="generateBtn">
+                        Build roadmap
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17 17 7M8 7h9v9"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <!-- LOADING -->
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <span>Designing your personalized learning journey...</span>
+                </div>
+
+                <!-- ERROR MESSAGE -->
+                <div id="errorMessage" class="error hidden"></div>
+
+            </form>
+
+
+            <!-- EXAMPLE GOALS (fill the prompt box) -->
+            <div class="try-row">
+                <span class="try-label">Try:</span>
+
+                <button type="button" class="action-chip" data-prompt="I want to become a Java Full Stack Developer">
+                    Java Full Stack Developer
+                </button>
+                <button type="button" class="action-chip" data-prompt="I want to become a Data Analyst">
+                    Data Analyst
+                </button>
+                <button type="button" class="action-chip" data-prompt="I want to become a UI/UX Designer">
+                    UI/UX Designer
+                </button>
+                <button type="button" class="action-chip" data-prompt="I want to become a Cloud Engineer">
+                    Cloud Engineer
+                </button>
+            </div>
+
+
+            <!-- INTERVIEW PREP LINK -->
+            <a class="promo" href="interview.html">
+                <span class="promo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="7" width="18" height="13" rx="3"/>
+                        <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/>
+                    </svg>
+                </span>
+                <span class="promo-text">
+                    <strong>Interviewing soon?</strong>
+                    <span>Paste a job description and practice with questions made for that role.</span>
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+            </a>
+
+        </section>
+
+
+        <!-- LEARNING ROADMAP -->
+        <section id="journey" class="roadmap-section hidden">
+
+            <div class="roadmap-top">
+
+                <div>
+                    <h2 id="roadmapTitle">Your Learning Journey</h2>
+                    <p id="roadmapOverview"></p>
+                </div>
+
+                <span id="roadmapDuration" class="duration"></span>
+
+            </div>
+
+            <div id="roadmapResults"></div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            SkillTrail AI · Learn with purpose. Grow with confidence.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
